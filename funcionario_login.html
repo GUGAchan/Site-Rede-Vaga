@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro do Funcionário</title>
+    <style>
+        /* Configurações Gerais / Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a192f; /* Azul escuro predominante */
+            color: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Card do Formulário */
+        .form-container {
+            background-color: #112240; /* Azul intermediário para o card */
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Cabeçalho do Card */
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            font-size: 2rem;
+            color: #00b4d8; /* Azul claro de destaque */
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: #ccd6f6;
+            font-size: 0.95rem;
+        }
+
+        /* Grupos de Inputs */
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            color: #ccd6f6;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Estilo discreto para a tag (Opcional) */
+        .input-group label span.optional {
+            color: #8892b0;
+            font-size: 0.8rem;
+            font-weight: normal;
+        }
+
+        .input-group input, 
+        .input-group textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: #0a192f;
+            border: 2px solid #233554;
+            border-radius: 8px;
+            color: #f4f6f9;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        /* Ajuste específico para a caixa de texto grande */
+        .input-group textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        /* Efeito de foco nos inputs */
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #00b4d8;
+            box-shadow: 0 0 8px rgba(0, 180, 216, 0.2);
+        }
+
+        /* Botão de Enviar (Estilo Outline/Vazado para diferenciar do da Empresa) */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: transparent;
+            color: #00b4d8;
+            border: 2px solid #00b4d8;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: rgba(0, 180, 216, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 180, 216, 0.1);
+        }
+
+        /* Link para voltar ou login existente */
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .form-footer a {
+            color: #00b4d8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsividade */
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 24px;
+            }
+            
+            .form-header h2 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   <div class="form-container">
+    <div class="form-header">
+        <h2>Cadastro do Profissional</h2>
+        <p>Crie seu perfil e encontre oportunidades</p>
+    </div>
+
+    <form id="funcionarioForm">
+
+        <!-- Nome Completo -->
+        <div class="input-group">
+            <label for="nome-funcionario">Nome Completo</label>
+
+            <input 
+                type="text" 
+                id="nome-funcionario" 
+                name="nome_funcionario" 
+                placeholder="Ex: Carlos Oliveira"
+                required
+            >
+        </div>
+
+        <!-- Número para Contato -->
+        <div class="input-group">
+            <label for="contato">Número para Contato</label>
+
+            <input 
+                type="tel" 
+                id="contato" 
+                name="contato" 
+                placeholder="Ex: (11) 98888-8888"
+                required
+            >
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+            <label for="email">E-mail</label>
+
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="Ex: carlos@email.com"
+                required
+            >
+        </div>
+
+
+        <!-- Senha -->
+<div class="input-group">
+    <label for="senha">Senha</label>
+
+    <input 
+        type="password"
+        id="senha"
+        name="senha"
+        placeholder="Crie uma senha"
+        required
+    >
+</div>
+
+        <!-- Localidade -->
+        <div class="input-group">
+            <label for="localidade">Localidade (Cidade/Estado)</label>
+
+            <input 
+                type="text" 
+                id="localidade" 
+                name="localidade" 
+                placeholder="Ex: Rio de Janeiro - RJ"
+                pattern="[A-Za-zÀ-ÿ\s\-]+"
+                title="Digite apenas letras"
+                required
+                oninput="this.value = this.value.replace(/[^A-Za-zÀ-ÿ\s\-]/g, '')"
+            >
+        </div>
+
+        <!-- Especialidades -->
+        <div class="input-group">
+            <label for="especialidades">
+                Especialidades ou Cursos
+                <span class="optional">(Opcional)</span>
+            </label>
+
+            <textarea 
+                id="especialidades" 
+                name="especialidades" 
+                placeholder="Ex: Curso de Atendimento ao Cliente..."
+            ></textarea>
+        </div>
+
+        <!-- Botão -->
+        <button type="submit" class="btn-submit">
+            Cadastrar Funcionário
+        </button>
+
+    </form>
+</div>
+
+<script>
+
+const formulario = document.getElementById("funcionarioForm");
+
+const nomeInput = document.getElementById("nome-funcionario");
+
+const contatoInput = document.getElementById("contato");
+
+// =====================================
+// LIMPA ERROS ANTIGOS
+// =====================================
+
+nomeInput.addEventListener("input", function() {
+
+    nomeInput.setCustomValidity("");
+
+});
+
+contatoInput.addEventListener("input", function() {
+
+    contatoInput.setCustomValidity("");
+
+});
+
+// =====================================
+// VALIDAÇÃO AO CADASTRAR
+// =====================================
+
+formulario.addEventListener("submit", function(event) {
+
+    // Impede recarregar a página
+    event.preventDefault();
+
+    // =================================
+    // VALIDAÇÃO DO NOME
+    // =================================
+    if (/\d/.test(nomeInput.value)) {
+
+        nomeInput.setCustomValidity("Não é permitido o uso de números");
+
+        nomeInput.reportValidity();
+
+        return;
+    }
+
+    // =================================
+    // VALIDAÇÃO DO CONTATO
+    // =================================
+    if (/[A-Za-zÀ-ÿ]/.test(contatoInput.value)) {
+
+        contatoInput.setCustomValidity("Não é permitido o uso de letras");
+
+        contatoInput.reportValidity();
+
+        return;
+    }
+
+    // =================================
+    // CADASTRO DO FUNCIONÁRIO
+    // =================================
+
+    const funcionario = {
+
+    nome: nomeInput.value,
+
+    contato: contatoInput.value,
+
+    email: document.getElementById("email").value,
+
+    senha: document.getElementById("senha").value,
+
+    localidade: document.getElementById("localidade").value,
+
+    especialidades: document.getElementById("especialidades").value
+
+};
+    let talents = JSON.parse(localStorage.getItem("talents")) || [];
+
+    talents.push({
+
+        id: Date.now(),
+
+        name: funcionario.nome,
+
+        phone: funcionario.contato,
+
+        email: funcionario.email,
+
+        password: funcionario.senha,
+
+        city: funcionario.localidade,
+
+        speciality: funcionario.especialidades,
+
+        description: "Novo talento cadastrado na plataforma.",
+
+        visible: true,
+
+        photo: "https://via.placeholder.com/150"
+
+    });
+
+    localStorage.setItem("talents", JSON.stringify(talents));
+
+    alert("Funcionário cadastrado com sucesso!");
+
+    window.location.href = "empresa_busca.html";
+
+});
+
+</script>
+
+
+</body>
+</html>

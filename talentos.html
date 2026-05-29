@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rede Vaga PRO - Talentos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#07111f;
+    --card:#112240;
+    --primary:#00b4ff;
+    --primary2:#0084ff;
+    --text:#f4f7fb;
+    --muted:#94a3b8;
+    --border:rgba(255,255,255,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#07111f,#0d1b2f);
+    color:var(--text);
+    min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 40px;
+
+    background:rgba(10,20,35,.8);
+
+    backdrop-filter:blur(14px);
+
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.nav-menu{
+    display:flex;
+    gap:25px;
+}
+
+.nav-link{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:var(--primary);
+}
+
+/* LAYOUT */
+
+.container{
+    max-width:1400px;
+    margin:auto;
+    padding:30px 20px;
+
+    display:grid;
+    grid-template-columns:350px 1fr;
+    gap:25px;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    background:rgba(255,255,255,.03);
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    backdrop-filter:blur(15px);
+
+    height:fit-content;
+}
+
+.sidebar h2{
+    margin-bottom:20px;
+    color:var(--primary);
+}
+
+.form-group{
+    margin-bottom:16px;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#091522;
+
+    color:white;
+
+    outline:none;
+
+    transition:.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border:1px solid var(--primary);
+}
+
+.form-group textarea{
+    resize:none;
+    height:110px;
+}
+
+.checkbox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.checkbox input{
+    width:18px;
+    height:18px;
+}
+
+.btn{
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+
+    color:white;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,180,255,.3);
+}
+
+/* TALENTOS */
+
+.feed{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.card{
+    background:linear-gradient(135deg,#112240,#0e1a2b);
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+.card-top{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.avatar{
+    width:90px;
+    height:90px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid var(--primary);
+}
+
+.info h3{
+    font-size:1.5rem;
+}
+
+.location{
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.speciality{
+    color:var(--primary);
+    margin-top:8px;
+    font-weight:600;
+}
+
+.desc{
+    color:#dbe6f3;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.contact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+
+    margin-bottom:20px;
+}
+
+.contact div{
+    background:#091522;
+    padding:10px 14px;
+    border-radius:12px;
+}
+
+.actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.contact-btn{
+    padding:12px 18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+}
+
+.delete-btn{
+    padding:12px 18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#ff3b3b;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.delete-btn:hover{
+    background:#d62828;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1000px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .card-top{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">Rede Vaga PRO</div>
+
+<div class="nav-menu">
+<a href="talentos.html" class="nav-link">Talentos</a>
+<a href="empresa_busca.html" class="nav-link">Empresas</a>
+<a href="contato.html" class="nav-link">Contato</a>
+</div>
+
+</nav>
+
+<div class="container">
+
+<!-- FORMULÁRIO -->
+
+<aside class="sidebar">
+
+<h2>Publicar Perfil</h2>
+
+<form id="talentForm">
+
+<div class="form-group">
+<input type="text" id="name" placeholder="Nome completo" required>
+</div>
+
+<div class="form-group">
+<input type="text" id="phone" placeholder="Telefone" required>
+</div>
+
+<div class="form-group">
+<input type="email" id="email" placeholder="Email" required>
+</div>
+
+<div class="form-group">
+<input type="text" id="city" placeholder="Localidade" required>
+</div>
+
+<div class="form-group">
+<input type="text" id="speciality" placeholder="Especialidade / Cursos" required>
+</div>
+
+<div class="form-group">
+<textarea id="description" placeholder="Fale sobre você"></textarea>
+</div>
+
+<div class="form-group">
+<input type="file" id="photo" accept="image/*">
+</div>
+
+<div class="checkbox">
+<input type="checkbox" id="visible" checked>
+<label for="visible">Deixar perfil visível</label>
+</div>
+
+<button class="btn">
+Publicar Perfil
+</button>
+
+</form>
+
+</aside>
+
+<!-- FEED -->
+
+<main>
+
+<div class="feed" id="feed"></div>
+
+</main>
+
+</div>
+
+<script>
+
+const form = document.getElementById('talentForm');
+const feed = document.getElementById('feed');
+
+let talents = JSON.parse(localStorage.getItem('talents')) || [];
+
+/* SALVAR */
+
+function saveTalents(){
+    localStorage.setItem('talents', JSON.stringify(talents));
+}
+
+/* EXCLUIR */
+
+function deleteTalent(id){
+
+    const confirmar = confirm('Deseja excluir este perfil?');
+
+    if(confirmar){
+
+        talents = talents.filter(talent => talent.id !== id);
+
+        saveTalents();
+
+        renderTalents();
+    }
+}
+
+/* RENDERIZAR */
+
+function renderTalents(){
+
+    feed.innerHTML = '';
+
+    talents.forEach(talent => {
+
+        if(!talent.visible) return;
+
+        const card = document.createElement('div');
+
+        card.className = 'card';
+
+        card.innerHTML = `
+
+        <div class="card-top">
+
+            <img src="${talent.photo}" class="avatar">
+
+            <div class="info">
+
+                <h3>${talent.name}</h3>
+
+                <div class="location">📍 ${talent.city}</div>
+
+                <div class="speciality">${talent.speciality}</div>
+
+            </div>
+
+        </div>
+
+        <div class="desc">
+            ${talent.description}
+        </div>
+
+        <div class="contact">
+
+            <div>📞 ${talent.phone}</div>
+
+            <div>✉ ${talent.email}</div>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="contact-btn">
+                Entrar em contato
+            </button>
+
+            <button class="delete-btn" onclick="deleteTalent(${talent.id})">
+                Excluir
+            </button>
+
+        </div>
+
+        `;
+
+        feed.prepend(card);
+
+    });
+
+}
+
+/* INICIAR */
+
+renderTalents();
+
+/* ENVIAR PERFIL */
+
+form.addEventListener('submit', function(e){
+
+    e.preventDefault();
+
+    const file = document.getElementById('photo').files[0];
+
+    const reader = new FileReader();
+
+    reader.onload = function(){
+
+        const talent = {
+
+            id: Date.now(),
+
+            name: document.getElementById('name').value,
+
+            phone: document.getElementById('phone').value,
+
+            email: document.getElementById('email').value,
+
+            city: document.getElementById('city').value,
+
+            speciality: document.getElementById('speciality').value,
+
+            description: document.getElementById('description').value,
+
+            visible: document.getElementById('visible').checked,
+
+            photo: reader.result || 'https://via.placeholder.com/150'
+
+        };
+
+        talents.push(talent);
+
+        saveTalents();
+
+        renderTalents();
+
+        form.reset();
+
+    };
+
+    if(file){
+
+        reader.readAsDataURL(file);
+
+    } else {
+
+        reader.onload();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
